@@ -1,0 +1,351 @@
+.page {
+	padding-top: 24px;
+}
+
+.layout {
+	display: grid;
+	gap: 24px;
+
+	@media (min-width: 992px) {
+		grid-template-columns: 1fr 380px;
+		align-items: start;
+	}
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+// ---------- Profile header ----------
+.profileCard {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+}
+
+// Coloured banner on top, fades into the card
+.cover {
+	position: relative;
+	height: 200px;
+	border-bottom: 5px solid var(--tone);
+
+	@media (min-width: 768px) {
+		height: 240px;
+	}
+
+	// Soft fade so the avatar sits nicely on the photo
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 55%, rgba(8, 16, 45, 0.35) 100%);
+	}
+}
+
+.profileBody {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 24px 24px;
+}
+
+.bigAvatar {
+	margin-top: -62px;
+	box-shadow: 0 0 0 4px var(--surface);
+}
+
+.nameRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.name {
+	font-size: clamp(28px, 4.5vw, 40px);
+}
+
+.verified {
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--green-soft);
+	color: var(--green);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.nameActions {
+	display: flex;
+	gap: 8px;
+	margin-left: auto;
+}
+
+.workButton {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: none;
+	cursor: zoom-in;
+
+	img {
+		transition: opacity 0.5s ease, transform 0.4s ease;
+	}
+
+	&:hover img {
+		transform: scale(1.05);
+	}
+}
+
+.location {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.skills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.skill {
+	padding: 5px 12px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-2);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 10px;
+	margin: 6px 0 0;
+
+	@media (min-width: 640px) {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	div {
+		padding: 12px 14px;
+		border-radius: 12px;
+		background: var(--surface-2);
+	}
+
+	dt {
+		font-size: 11px;
+		font-weight: 600;
+		color: var(--muted);
+	}
+
+	dd {
+		margin: 4px 0 0;
+		font-size: 14px;
+		font-weight: 700;
+	}
+}
+
+.days {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+
+	span {
+		min-width: 44px;
+		padding: 5px 8px;
+		border-radius: 8px;
+		font-size: 12px;
+		font-weight: 700;
+		text-align: center;
+	}
+}
+
+.dayOn {
+	background: var(--green-soft);
+	color: var(--green);
+}
+
+.dayOff {
+	background: var(--surface-2);
+	color: var(--muted);
+	text-decoration: line-through;
+}
+
+// ---------- Sections ----------
+.block {
+	padding: 22px 24px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+
+	h2 {
+		margin-bottom: 14px;
+		font-size: 19px;
+	}
+}
+
+.about {
+	color: var(--text-2);
+}
+
+.muted {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.portfolio {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+
+	@media (min-width: 640px) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.workTile {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 10px;
+
+	figcaption {
+		pointer-events: none;
+		position: absolute;
+		left: 8px;
+		bottom: 8px;
+		padding: 3px 8px;
+		border-radius: 6px;
+		background: rgba(255, 255, 255, 0.94);
+		font-size: 13px;
+		font-weight: 700;
+	}
+}
+
+.reviews {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.review {
+	display: flex;
+	gap: 12px;
+
+	& + & {
+		padding-top: 18px;
+		border-top: 1px solid var(--line);
+	}
+
+	p {
+		margin-top: 4px;
+		font-size: 14px;
+		color: var(--text-2);
+	}
+}
+
+.reviewHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	font-size: 14px;
+}
+
+.reviewStars {
+	color: var(--yellow);
+	letter-spacing: 1px;
+}
+
+// ---------- Booking panel ----------
+.side {
+	@media (min-width: 992px) {
+		position: sticky;
+		top: calc(var(--header-height) + 20px);
+	}
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 22px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.panelHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--line);
+
+	div {
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+.panelLabel {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.panelPrice {
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.panelText {
+	font-size: 14px;
+	color: var(--text-2);
+}
+
+.openBooking {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.bookingForm {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.formRow {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.formNote {
+	font-size: 12px;
+	color: var(--muted);
+	text-align: center;
+}
+
+.photoError {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--red);
+}

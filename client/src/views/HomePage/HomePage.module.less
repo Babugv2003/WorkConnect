@@ -1,0 +1,104 @@
+.body {
+	display: flex;
+	flex-direction: column;
+	gap: 64px;
+	padding-top: 56px;
+}
+
+// ---------- How it works: a quiet ruler of four steps ----------
+.howTitle {
+	margin-bottom: 22px;
+	font-size: clamp(22px, 3vw, 30px);
+}
+
+.steps {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	border-top: 2px solid var(--text);
+	list-style: none;
+
+	@media (min-width: 640px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@media (min-width: 1000px) {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.step {
+	position: relative;
+	padding: 18px 20px 18px 0;
+
+	h3 {
+		margin: 10px 0 6px;
+		font-size: 18px;
+	}
+
+	p {
+		max-width: 30ch;
+		font-size: 15px;
+		color: var(--text-2);
+	}
+}
+
+.stepNumber {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	margin-top: -34px;
+	border: 2px solid var(--text);
+	border-radius: 50%;
+	background: var(--bg);
+	font-family: var(--font-display);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+// ---------- Worker invite: photo + text ----------
+.join {
+	position: relative;
+	display: grid;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--text);
+	color: #fff;
+
+	@media (min-width: 860px) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.joinPhoto {
+	height: 220px;
+
+	@media (min-width: 860px) {
+		height: auto;
+		min-height: 320px;
+	}
+}
+
+.joinContent {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 14px;
+	padding: 28px 24px 32px;
+
+	@media (min-width: 860px) {
+		padding: 44px 48px;
+	}
+}
+
+.joinTitle {
+	font-size: clamp(24px, 3.2vw, 34px);
+}
+
+.joinText {
+	max-width: 46ch;
+	margin-bottom: 6px;
+	color: rgba(255, 255, 255, 0.75);
+}

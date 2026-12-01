@@ -1,0 +1,60 @@
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.error {
+	padding: 10px 14px;
+	border: 1px solid rgba(244, 63, 94, 0.4);
+	border-radius: 12px;
+	background: var(--red-soft);
+	color: var(--red);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.switchText {
+	font-size: 14px;
+	text-align: center;
+	color: var(--muted);
+
+	a {
+		font-weight: 700;
+		color: var(--accent-2);
+
+		&:hover {
+			color: var(--text);
+		}
+	}
+}
+
+.demo {
+	padding: 14px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.demoButtons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.demoButton {
+	padding: 7px 14px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--surface-2);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text);
+
+	&:hover {
+		border-color: var(--accent);
+		background: var(--accent-soft);
+	}
+}

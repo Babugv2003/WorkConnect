@@ -1,0 +1,28 @@
+// Children start hidden and slightly lower...
+.reveal > * {
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+// ...and move into place one by one when the block is on screen
+.visible > * {
+	opacity: 1;
+	transform: none;
+}
+
+// Delay grows with the position of the child (up to 12 children)
+.loop(@i) when (@i > 0) {
+	.visible > *:nth-child(@{i}) {
+		transition-delay: calc(var(--step) * (@i - 1));
+	}
+	.loop(@i - 1);
+}
+.loop(12);
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal > * {
+		opacity: 1;
+		transform: none;
+	}
+}

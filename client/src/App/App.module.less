@@ -1,0 +1,24 @@
+.app {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.main {
+	flex: 1;
+	animation: pageIn 0.35s ease;
+}
+
+// Leave room for the phone tab bar at the bottom
+.app {
+	@media (max-width: 767px) {
+		padding-bottom: 64px;
+	}
+}
+
+@keyframes pageIn {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}

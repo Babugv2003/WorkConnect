@@ -1,0 +1,88 @@
+.wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.receipt {
+	width: 100%;
+	padding: 20px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-top: 4px solid var(--green);
+	border-radius: var(--radius);
+}
+
+.head {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding-bottom: 14px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--line);
+}
+
+.brand {
+	font-family: var(--font-display);
+	font-weight: 700;
+	color: var(--blueprint);
+}
+
+.small {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.paid {
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--green-soft);
+	color: var(--green);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.amount {
+	font-family: var(--font-display);
+	font-size: 34px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--text);
+}
+
+.rows {
+	margin: 16px 0 0;
+	display: grid;
+	gap: 8px;
+
+	div {
+		display: grid;
+		grid-template-columns: 100px 1fr;
+		gap: 10px;
+		font-size: 14px;
+	}
+
+	dt {
+		color: var(--muted);
+	}
+
+	dd {
+		margin: 0;
+		color: var(--text);
+		overflow-wrap: anywhere;
+	}
+}
+
+.mono {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.02em;
+}
+
+.note {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px dashed var(--line-strong);
+	font-size: 12px;
+	color: var(--muted);
+}

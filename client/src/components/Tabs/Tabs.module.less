@@ -1,0 +1,67 @@
+// Underline tabs
+.tabs {
+	display: flex;
+	gap: 4px;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--line);
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.tab {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 8px;
+	height: 46px;
+	padding: 0 14px;
+	border: none;
+	background: transparent;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--muted);
+	white-space: nowrap;
+	transition: color 0.15s ease;
+
+	&::after {
+		content: '';
+		position: absolute;
+		left: 10px;
+		right: 10px;
+		bottom: -1px;
+		height: 2px;
+		border-radius: 2px;
+		background: transparent;
+	}
+
+	&:hover {
+		color: var(--text);
+	}
+}
+
+.active {
+	color: var(--text);
+
+	&::after {
+		background: var(--accent);
+	}
+
+	.count {
+		background: var(--accent);
+		color: #fff;
+	}
+}
+
+.count {
+	min-width: 20px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--surface-3);
+	font-size: 11px;
+	font-weight: 700;
+	text-align: center;
+}

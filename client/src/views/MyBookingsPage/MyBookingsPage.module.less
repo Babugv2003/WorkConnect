@@ -1,0 +1,69 @@
+.page {
+	padding-top: 32px;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 20px;
+}
+
+.title {
+	font-size: clamp(28px, 4vw, 38px);
+}
+
+.subtitle {
+	margin-top: 6px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.content {
+	margin-top: 22px;
+}
+
+.list {
+	display: grid;
+	gap: 16px;
+
+	@media (min-width: 900px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.reviewed {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--green);
+}
+
+// Review modal
+.reviewForm {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.ratingPicker {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 18px;
+	border-radius: 14px;
+	background: var(--surface-2);
+}
+
+.ratingWord {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.ratingError {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--red);
+}

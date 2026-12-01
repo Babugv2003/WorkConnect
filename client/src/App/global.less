@@ -1,0 +1,193 @@
+/**
+ *
+ * Global styles + design tokens (CSS variables)
+ *
+ * - Brand blue for buttons and links, light grey-blue page background
+ * - Marigold only for small highlights (prices, ratings)
+ * - Poppins for headings, Inter for everything else
+ *
+ */
+
+:root {
+	// Paper and ink
+	--bg: #f3f6fb;
+	--surface: #ffffff;
+	--surface-2: #e9eef7;
+	--surface-3: #dce4f1;
+	--line: #d3dcea;
+	--line-strong: #9fb0cc;
+
+	--text: #0e1e4f;
+	--text-2: #36446e;
+	--muted: #66729a;
+
+	// Blueprint blue: drawings, links, focus
+	--blueprint: #1d3e9e;
+	--blueprint-dark: #142d78;
+	--blueprint-soft: rgba(29, 62, 158, 0.08);
+	--accent: var(--blueprint);
+	--accent-2: var(--blueprint);
+	--accent-soft: var(--blueprint-soft);
+
+	// Marigold: the "do this" colour
+	--marigold: #f5a623;
+	--marigold-deep: #d98a00;
+	--marigold-soft: #fff2d6;
+
+	// Status
+	--green: #1e8a4c;
+	--green-soft: #e2f4ea;
+	--yellow: #b7791f;
+	--yellow-soft: #fff2d6;
+	--red: #c2462b;
+	--red-soft: #fbe7e2;
+	--blue: #1d6fd1;
+	--blue-soft: #e3eefc;
+	--orange: #d9661f;
+	--orange-soft: #fdeadf;
+
+	// Shapes: small radius = paper things, bigger radius = big panels
+	--radius-sm: 6px;
+	--radius: 10px;
+	--radius-lg: 16px;
+	--shadow: 0 1px 2px rgba(14, 30, 79, 0.06), 0 10px 28px rgba(14, 30, 79, 0.08);
+	--shadow-lg: 0 2px 4px rgba(14, 30, 79, 0.08), 0 24px 60px rgba(14, 30, 79, 0.16);
+
+	// Fonts
+	--font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+
+	// Layout
+	--max-width: 1200px;
+	--header-height: 66px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.55;
+	color: var(--text);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+::selection {
+	background: var(--marigold);
+	color: var(--text);
+}
+
+:focus-visible {
+	outline: 3px solid var(--blueprint);
+	outline-offset: 2px;
+}
+
+// Page width wrapper used by every page
+.container {
+	width: 100%;
+	max-width: var(--max-width);
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 16px;
+	padding-right: 16px;
+
+	@media (min-width: 768px) {
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+}
+
+.hideScrollbar {
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+// Printing a receipt: hide the page, show only the receipt (see Receipt.js)
+@media print {
+	body.printReceipt * {
+		visibility: hidden;
+	}
+
+	body.printReceipt [data-print-area],
+	body.printReceipt [data-print-area] * {
+		visibility: visible;
+	}
+
+	body.printReceipt [data-print-area] {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		border: none;
+	}
+}

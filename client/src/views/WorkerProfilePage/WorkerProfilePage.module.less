@@ -1,0 +1,204 @@
+.page {
+	padding-top: 32px;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-bottom: 24px;
+}
+
+.title {
+	font-size: clamp(28px, 4vw, 38px);
+}
+
+.subtitle {
+	margin-top: 6px;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.layout {
+	display: grid;
+	gap: 24px;
+
+	@media (min-width: 992px) {
+		grid-template-columns: 1fr 280px;
+		align-items: start;
+	}
+}
+
+.mainColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-width: 0;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 22px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+
+	h2 {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 17px;
+	}
+
+	h2 span {
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 8px;
+		background: var(--accent-soft);
+		color: var(--accent-2);
+		font-size: 13px;
+	}
+}
+
+.section {
+	scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+// ---------- Profile strength ----------
+.strength {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 20px;
+	padding: 18px 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+}
+
+.strengthHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+
+	span {
+		font-size: 14px;
+		color: var(--muted);
+	}
+}
+
+.meter {
+	height: 10px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--surface-3);
+
+	span {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: var(--blueprint);
+		transition: width 0.5s ease, background-color 0.3s ease;
+	}
+}
+
+.meterDone span {
+	background: var(--green);
+}
+
+.missing {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+
+	a {
+		display: inline-block;
+		padding: 5px 12px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--blueprint);
+
+		&:hover {
+			border-style: solid;
+			border-color: var(--blueprint);
+		}
+	}
+}
+
+.row {
+	display: grid;
+	gap: 16px;
+
+	@media (min-width: 560px) {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.note {
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--surface-2);
+	font-size: 13px;
+	color: var(--muted);
+}
+
+// Save button stays visible at the bottom on phones
+.saveBar {
+	position: sticky;
+	bottom: 12px;
+	display: flex;
+	justify-content: flex-end;
+	padding: 10px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.95);
+	backdrop-filter: blur(8px);
+
+	@media (min-width: 992px) {
+		position: static;
+		padding: 0;
+		border: none;
+		background: none;
+	}
+}
+
+.previewSide {
+	order: -1;
+
+	@media (min-width: 992px) {
+		order: 0;
+		position: sticky;
+		top: calc(var(--header-height) + 20px);
+	}
+}
+
+.previewLabel {
+	margin-bottom: 12px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.preview {
+	max-width: 260px;
+	pointer-events: none;
+}

@@ -1,0 +1,181 @@
+.uploader {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.label {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-2);
+}
+
+.count {
+	font-size: 13px;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.thumbs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.thumb {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--surface-2);
+	animation: popIn 0.25s ease;
+}
+
+.thumbImage {
+	display: block;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: none;
+	background: none;
+
+	&:not(:disabled) {
+		cursor: zoom-in;
+	}
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.caption {
+	position: absolute;
+	left: 4px;
+	right: 4px;
+	bottom: 4px;
+	padding: 2px 6px;
+	overflow: hidden;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.92);
+	font-size: 11px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+.remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(14, 30, 79, 0.75);
+	color: #fff;
+	font-size: 12px;
+
+	&:hover {
+		background: var(--red);
+	}
+}
+
+.dropzone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 22px 16px;
+	border: 2px dashed var(--line-strong);
+	border-radius: 12px;
+	background: var(--surface);
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+
+	&:hover {
+		border-color: var(--blueprint);
+	}
+
+	&:focus-within {
+		outline: 3px solid var(--blueprint);
+		outline-offset: 2px;
+	}
+
+	strong {
+		font-size: 15px;
+	}
+}
+
+// Photo is being dragged over the box
+.dragging {
+	border-color: var(--marigold-deep);
+	background: var(--marigold-soft);
+}
+
+.busy {
+	cursor: progress;
+	opacity: 0.8;
+}
+
+.icon {
+	font-size: 26px;
+}
+
+.hint {
+	max-width: 36ch;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.spinner {
+	width: 24px;
+	height: 24px;
+	border: 3px solid var(--surface-3);
+	border-top-color: var(--blueprint);
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+.full {
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: var(--surface-2);
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.errors {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--red);
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes popIn {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}

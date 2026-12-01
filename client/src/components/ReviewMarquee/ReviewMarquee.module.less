@@ -1,0 +1,91 @@
+.marquee {
+	overflow: hidden;
+	// Fade the cards out at both edges
+	mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+
+	&:hover .track,
+	&:focus-within .track {
+		animation-play-state: paused;
+	}
+}
+
+.track {
+	display: flex;
+	gap: 16px;
+	width: max-content;
+	margin: 0;
+	padding: 6px 0;
+	list-style: none;
+	animation: scroll var(--duration) linear infinite;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 320px;
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+
+.comment {
+	display: -webkit-box;
+	min-height: 4.5em;
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--text);
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.author {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: auto;
+}
+
+.authorText {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	font-size: 13px;
+	line-height: 1.35;
+	color: var(--muted);
+
+	strong {
+		font-size: 14px;
+		color: var(--text);
+	}
+
+	a {
+		font-weight: 600;
+		color: var(--blueprint);
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+// The list is drawn twice, so moving by half its width loops without a jump
+@keyframes scroll {
+	to {
+		transform: translateX(calc(-50% - 8px));
+	}
+}
+
+// Less motion: no movement, just a row you can scroll by hand
+@media (prefers-reduced-motion: reduce) {
+	.marquee {
+		overflow-x: auto;
+		mask-image: none;
+	}
+
+	.track {
+		animation: none;
+	}
+}

@@ -1,0 +1,56 @@
+{
+	// Run and Debug panel (Ctrl+Shift+D). Pick a configuration and press F5.
+	// Java configs need the "Extension Pack for Java" extension (VS Code suggests it).
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "java",
+			"name": "Backend (H2 - no MySQL needed)",
+			"request": "launch",
+			"mainClass": "com.workconnect.WorkconnectApplication",
+			"projectName": "workconnect-server",
+			"cwd": "${workspaceFolder}/server",
+			"args": "--spring.profiles.active=h2"
+		},
+		{
+			"type": "java",
+			"name": "Backend (MySQL)",
+			"request": "launch",
+			"mainClass": "com.workconnect.WorkconnectApplication",
+			"projectName": "workconnect-server",
+			"cwd": "${workspaceFolder}/server"
+		},
+		{
+			"type": "node-terminal",
+			"name": "Frontend (uses Java backend)",
+			"request": "launch",
+			"command": "npm run dev",
+			"cwd": "${workspaceFolder}/client",
+			"env": {
+				"VITE_USE_MOCK": "false"
+			}
+		},
+		{
+			"type": "node-terminal",
+			"name": "Frontend (demo data, no backend)",
+			"request": "launch",
+			"command": "npm run dev",
+			"cwd": "${workspaceFolder}/client",
+			"env": {
+				"VITE_USE_MOCK": "true"
+			}
+		}
+	],
+	"compounds": [
+		{
+			"name": "Full app (H2 backend + frontend)",
+			"configurations": ["Backend (H2 - no MySQL needed)", "Frontend (uses Java backend)"],
+			"stopAll": true
+		},
+		{
+			"name": "Full app (MySQL backend + frontend)",
+			"configurations": ["Backend (MySQL)", "Frontend (uses Java backend)"],
+			"stopAll": true
+		}
+	]
+}

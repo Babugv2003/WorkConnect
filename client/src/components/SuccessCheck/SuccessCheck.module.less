@@ -1,0 +1,29 @@
+// Stroke-dash trick: the line is "hidden" by an offset, then the offset animates to 0
+.check {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.circle {
+	stroke: var(--green);
+	stroke-width: 3;
+	stroke-dasharray: 151;
+	stroke-dashoffset: 151;
+	fill: var(--green-soft);
+	animation: draw 0.6s ease forwards;
+}
+
+.tick {
+	stroke: var(--green);
+	stroke-width: 4;
+	stroke-dasharray: 40;
+	stroke-dashoffset: 40;
+	animation: draw 0.35s ease 0.5s forwards;
+}
+
+@keyframes draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}

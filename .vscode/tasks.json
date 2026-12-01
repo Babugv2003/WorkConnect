@@ -1,0 +1,34 @@
+{
+	// Terminal > Run Task...
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Frontend: install packages",
+			"type": "shell",
+			"command": "npm install",
+			"options": {"cwd": "${workspaceFolder}/client"},
+			"problemMatcher": []
+		},
+		{
+			"label": "Frontend: run tests",
+			"type": "shell",
+			"command": "npm test",
+			"options": {"cwd": "${workspaceFolder}/client"},
+			"problemMatcher": []
+		},
+		{
+			"label": "Backend: run with H2 (needs Maven)",
+			"type": "shell",
+			"command": "mvn spring-boot:run -Dspring-boot.run.profiles=h2",
+			"options": {"cwd": "${workspaceFolder}/server"},
+			"problemMatcher": []
+		},
+		{
+			"label": "Backend: run tests (needs Maven)",
+			"type": "shell",
+			"command": "mvn test",
+			"options": {"cwd": "${workspaceFolder}/server"},
+			"problemMatcher": []
+		}
+	]
+}

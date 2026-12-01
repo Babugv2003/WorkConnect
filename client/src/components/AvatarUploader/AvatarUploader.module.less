@@ -1,0 +1,80 @@
+.uploader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}
+
+.preview {
+	position: relative;
+	display: grid;
+	place-items: center;
+}
+
+.busy > span:first-child {
+	opacity: 0.4;
+}
+
+.spinner {
+	position: absolute;
+	width: 30px;
+	height: 30px;
+	border: 3px solid rgba(255, 255, 255, 0.6);
+	border-top-color: var(--blueprint);
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+.actions {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 200px;
+}
+
+.help {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.buttons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+// Looks like a secondary button, but it is a <label> so it opens the file picker
+.change {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 14px;
+	border: 1px solid var(--line-strong);
+	border-radius: 8px;
+	background: var(--surface);
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--text);
+	}
+
+	&:focus-within {
+		outline: 3px solid var(--blueprint);
+		outline-offset: 2px;
+	}
+}
+
+.disabled {
+	cursor: progress;
+	opacity: 0.5;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

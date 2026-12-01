@@ -1,0 +1,80 @@
+// Grey blocks with a light shine moving across them
+.shimmer() {
+	background: linear-gradient(90deg, var(--surface-2) 0%, #f5f7fb 40%, var(--surface-2) 80%);
+	background-size: 400% 100%;
+	animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 0 18px 16px;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+
+.cover {
+	display: block;
+	height: 120px;
+	margin: 0 -18px;
+	.shimmer();
+}
+
+.top {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.avatar {
+	flex-shrink: 0;
+	width: 54px;
+	height: 54px;
+	margin-top: -28px;
+	border-radius: 50%;
+	box-shadow: 0 0 0 4px var(--surface);
+	.shimmer();
+}
+
+.lines {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 6px;
+}
+
+.line {
+	display: block;
+	height: 12px;
+	border-radius: 6px;
+	.shimmer();
+}
+
+.bottom {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+}
+
+.pill {
+	width: 72px;
+	height: 26px;
+	border-radius: 4px;
+	.shimmer();
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 100% 0;
+	}
+
+	100% {
+		background-position: 0 0;
+	}
+}

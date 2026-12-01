@@ -1,0 +1,128 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+	padding-top: 20px;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px 16px;
+	margin-top: 8px;
+}
+
+.title {
+	font-size: clamp(26px, 4vw, 36px);
+}
+
+.count {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+// ---------- Filter chips ----------
+.filters {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	overflow-x: auto;
+	padding-bottom: 2px;
+}
+
+.chip {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 14px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface);
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-2);
+	white-space: nowrap;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+	&:hover {
+		border-color: var(--line-strong);
+		color: var(--text);
+	}
+}
+
+.chipActive {
+	border-color: var(--accent);
+	background: var(--accent-soft);
+	color: var(--text);
+
+	&:hover {
+		border-color: var(--accent);
+	}
+}
+
+.liveDot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--green);
+	box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+// Native <select> inside a chip
+.selectChip {
+	cursor: pointer;
+
+	select {
+		height: 100%;
+		padding-right: 4px;
+		border: none;
+		background: transparent;
+		font-size: 13px;
+		font-weight: 600;
+		outline: none;
+		cursor: pointer;
+	}
+
+	option {
+		background: var(--surface-2);
+	}
+}
+
+.selectLabel {
+	color: var(--muted);
+}
+
+.clear {
+	flex-shrink: 0;
+	padding: 0 8px;
+	border: none;
+	background: none;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--accent-2);
+
+	&:hover {
+		color: var(--text);
+	}
+}
+
+// ---------- Results ----------
+.results {
+	min-width: 0;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 16px;
+	transition: opacity 0.2s ease;
+}
+
+// Old results stay visible (faded) while new ones load
+.refreshing {
+	opacity: 0.5;
+}

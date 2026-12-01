@@ -1,0 +1,187 @@
+// Photo on top, visiting-card details below
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	padding: 0 18px 16px;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+	&:hover {
+		border-color: var(--line-strong);
+		box-shadow: var(--shadow);
+		transform: translateY(-3px);
+	}
+
+	&:hover .cover img {
+		transform: scale(1.05);
+	}
+
+	&:focus-within {
+		outline: 3px solid var(--blueprint);
+		outline-offset: 2px;
+	}
+
+	&:hover .name {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+}
+
+.cover {
+	position: relative;
+	height: 120px;
+	margin: 0 -18px;
+	border-bottom: 4px solid var(--tone);
+
+	img {
+		transition: opacity 0.5s ease, transform 0.5s ease;
+	}
+}
+
+.top {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+// Only the avatar overlaps the photo, the text stays on white
+.avatar {
+	position: relative;
+	margin-top: -28px;
+	box-shadow: 0 0 0 4px var(--surface);
+}
+
+.identity {
+	flex: 1;
+	min-width: 0;
+}
+
+.name {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	font-size: 18px;
+}
+
+.nameLink {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	outline: none;
+
+	// Stretched link: makes the whole card clickable
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+}
+
+.save {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 1;
+}
+
+// Blue tick badge
+.verified {
+	display: inline-grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--blueprint);
+
+	&::after {
+		content: '';
+		width: 4px;
+		height: 8px;
+		margin-top: -2px;
+		border: solid #fff;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+}
+
+.trade {
+	margin-top: 2px;
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--text-2);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.status {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 5px;
+	font-size: 12px;
+	font-weight: 700;
+
+	&::before {
+		content: '';
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+}
+
+.available {
+	color: var(--green);
+}
+
+.busy {
+	color: var(--muted);
+}
+
+.addressRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.address {
+	min-width: 0;
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.bottom {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+}
+
+.experience {
+	color: var(--text-2);
+}
+
+.price {
+	margin-left: auto;
+	padding: 3px 8px;
+	border-radius: 4px;
+	background: var(--marigold-soft);
+	font-weight: 700;
+	white-space: nowrap;
+}

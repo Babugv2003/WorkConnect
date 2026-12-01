@@ -1,0 +1,303 @@
+.page {
+	padding-top: 24px;
+	padding-bottom: 56px;
+}
+
+.back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--muted);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--blueprint);
+	}
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 14px 0 24px;
+}
+
+.icon {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	flex-shrink: 0;
+	border-radius: var(--radius);
+	background: var(--blueprint-soft);
+	color: var(--blueprint);
+}
+
+.headText {
+	flex: 1;
+	min-width: 0;
+}
+
+.title {
+	font-size: clamp(24px, 3.4vw, 32px);
+}
+
+.meta {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.layout {
+	display: grid;
+	gap: 20px;
+
+	@media (min-width: 900px) {
+		grid-template-columns: minmax(0, 1fr) 340px;
+		align-items: start;
+	}
+}
+
+.main {
+	display: grid;
+	gap: 20px;
+	min-width: 0;
+}
+
+.section {
+	padding: 20px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+}
+
+.sectionTitle {
+	margin-bottom: 12px;
+	font-size: 16px;
+	color: var(--text-2);
+}
+
+.description {
+	font-size: 16px;
+	color: var(--text);
+}
+
+.photos {
+	display: flex;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.photo {
+	width: 84px;
+	height: 84px;
+	padding: 0;
+	border: none;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	cursor: zoom-in;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.facts {
+	display: grid;
+	gap: 8px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+	color: var(--text-2);
+
+	li {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+	}
+
+	svg {
+		flex-shrink: 0;
+		margin-top: 2px;
+		color: var(--muted);
+	}
+}
+
+.textButton {
+	margin-top: 12px;
+	padding: 0;
+	border: none;
+	background: none;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--blueprint);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.reason {
+	margin-top: 12px;
+	font-size: 14px;
+	color: var(--red);
+}
+
+// Timeline: a line on the left with a dot per step
+.timeline {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	position: relative;
+	display: flex;
+	gap: 14px;
+	padding-bottom: 18px;
+	color: var(--muted);
+
+	&:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		left: 6px;
+		top: 16px;
+		bottom: 0;
+		width: 2px;
+		background: var(--line);
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+}
+
+.dot {
+	position: relative;
+	z-index: 1;
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	margin-top: 4px;
+	border-radius: 50%;
+	border: 2px solid var(--line-strong);
+	background: var(--surface);
+}
+
+.stepDone {
+	color: var(--text);
+
+	.dot {
+		border-color: var(--green);
+		background: var(--green);
+	}
+
+	&:not(:last-child)::before {
+		background: var(--green);
+	}
+}
+
+.step_cancelled .dot,
+.step_rejected .dot {
+	border-color: var(--red);
+	background: var(--red);
+}
+
+.stepTitle {
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.stepTime {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.stepNote {
+	margin-top: 4px;
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	background: var(--surface-2);
+	font-size: 14px;
+	color: var(--text-2);
+}
+
+// Right column. On phones it comes first, so "Pay" or "Accept" is visible without scrolling.
+.side {
+	order: -1;
+
+	@media (min-width: 900px) {
+		order: 0;
+		position: sticky;
+		top: calc(var(--header-height) + 16px);
+	}
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 20px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+}
+
+.person {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.personRole {
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.personName {
+	font-family: var(--font-display);
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--text);
+	text-decoration: none;
+}
+
+a.personName:hover {
+	color: var(--blueprint);
+}
+
+.hidden {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.amount {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	padding-top: 14px;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	color: var(--muted);
+
+	strong {
+		font-family: var(--font-display);
+		font-size: 26px;
+		color: var(--text);
+	}
+}
+
+.allDone {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--green);
+}

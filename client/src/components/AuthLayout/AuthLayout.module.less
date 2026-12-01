@@ -1,0 +1,106 @@
+.page {
+	padding-top: 40px;
+}
+
+.wrapper {
+	display: grid;
+	max-width: 960px;
+	margin: 0 auto;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+
+	@media (min-width: 860px) {
+		grid-template-columns: 0.95fr 1.05fr;
+	}
+}
+
+.brand {
+	display: none;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 18px;
+	padding: 40px;
+	position: relative;
+	overflow: hidden;
+	color: #fff;
+	background-color: var(--text);
+
+	@media (min-width: 860px) {
+		display: flex;
+	}
+}
+
+.brandPhoto {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+
+	// Dark blue fade from the bottom so the white text stays readable
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(14, 30, 79, 0.15) 0%, rgba(14, 30, 79, 0.92) 70%);
+	}
+}
+
+.brandTitle,
+.highlights {
+	position: relative;
+	z-index: 1;
+}
+
+.brandTitle {
+	font-size: 34px;
+	font-weight: 700;
+}
+
+.highlights {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.85);
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	span {
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.12);
+		font-size: 12px;
+	}
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 28px 20px;
+
+	@media (min-width: 640px) {
+		padding: 44px;
+	}
+}
+
+.title {
+	font-size: clamp(26px, 4vw, 32px);
+}
+
+.subtitle {
+	margin-bottom: 18px;
+	font-size: 14px;
+	color: var(--muted);
+}

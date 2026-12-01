@@ -1,0 +1,76 @@
+.title {
+	margin-bottom: 20px;
+	font-size: clamp(22px, 3vw, 30px);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+
+	@media (min-width: 768px) {
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+}
+
+.tile {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3.4;
+	padding: 0;
+	overflow: hidden;
+	border: none;
+	border-radius: var(--radius);
+	background: var(--surface-3);
+	text-align: left;
+	color: #fff;
+
+	// The photo zooms a little when you point at the card
+	&:hover img {
+		transform: scale(1.06);
+	}
+
+	&:focus-visible {
+		outline-offset: 3px;
+	}
+}
+
+.media {
+	position: absolute;
+	inset: 0;
+
+	img {
+		transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	// Dark fade at the bottom so the white text is readable on any photo
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 40%, rgba(8, 16, 45, 0.82) 100%);
+	}
+}
+
+.caption {
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.name {
+	font-family: var(--font-display);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.meta {
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.85);
+}
